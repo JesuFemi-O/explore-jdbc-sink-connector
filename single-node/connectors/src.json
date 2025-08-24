@@ -1,0 +1,41 @@
+{
+  "name": "pgsrc-5tables-schemaful",
+  "config": {
+    "connector.class": "io.debezium.connector.postgresql.PostgresConnector",
+
+    "database.hostname": "postgres",
+    "database.port": "5432",
+    "database.user": "postgres",
+    "database.password": "postgres",
+    "database.dbname": "inventory",
+
+    "plugin.name": "pgoutput",
+    "slot.name": "pgsrc_5tables_schema",
+    "publication.autocreate.mode": "filtered",
+
+    "table.include.list": "src.accounts,src.sessions,src.subscriptions,src.invoices,src.payments",
+    "topic.prefix": "pgsrc",
+
+    "snapshot.mode": "initial",
+    "tombstones.on.delete": "true",
+    "time.precision.mode": "connect",
+
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "true",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "true",
+
+    "transforms": "extractKey,unwrap,route",
+    "transforms.extractKey.type": "org.apache.kafka.connect.transforms.ExtractField$Key",
+    "transforms.extractKey.field": "id",
+
+    "transforms.unwrap.type": "io.debezium.transforms.ExtractNewRecordState",
+    "transforms.unwrap.drop.tombstones": "false",
+    "transforms.unwrap.delete.handling.mode": "none",
+    "transforms.unwrap.add.fields": "op,table,source.ts_ms",
+
+    "transforms.route.type": "org.apache.kafka.connect.transforms.RegexRouter",
+    "transforms.route.regex": "pgsrc\\.src\\.(.*)",
+    "transforms.route.replacement": "src_$1"
+  }
+}

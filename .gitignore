@@ -1,0 +1,4 @@
+.venv
+# Kafka data (local broker storage)
+single-node/kafka/data/
+multi-node/kafka/data/

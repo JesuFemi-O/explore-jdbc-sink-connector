@@ -1,0 +1,32 @@
+{
+  "name": "cj-jdbc-sink-src-5tables-v0",
+  "config": {
+    "connector.class": "io.confluent.connect.jdbc.JdbcSinkConnector",
+
+    "topics.regex": "src_(accounts|sessions|subscriptions|invoices|payments)",
+
+    "connection.url": "jdbc:postgresql://postgres:5432/analytics",
+    "connection.user": "postgres",
+    "connection.password": "postgres",
+
+    "auto.create": "true",
+    "auto.evolve": "true",
+
+    "insert.mode": "upsert",
+    "pk.mode": "record_key",
+    "pk.fields": "id",
+
+    "delete.enabled": "true",
+    "behavior.on.null.values": "delete",
+
+    "table.name.format": "public.${topic}",
+
+    "key.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "key.converter.schemas.enable": "true",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "true",
+
+    "errors.log.enable": "true",
+    "errors.log.include.messages": "true"
+  }
+}
