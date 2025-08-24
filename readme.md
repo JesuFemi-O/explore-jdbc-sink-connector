@@ -119,14 +119,9 @@ rm -rf single-node/kafka/data   # optional full reset
 ## Handy CURLs
 
 ```bash
-# Register/Update source
-curl -X PUT http://localhost:8083/connectors/pgsrc-5tables-schemaful/config \
-  -H 'Content-Type: application/json' --data @single-node/connectors/src.json
-
-# Register/Update sink
-curl -X PUT http://localhost:8083/connectors/cj-jdbc-sink-src-5tables/config \
-  -H 'Content-Type: application/json' --data @single-node/connectors/sink.json
-
 # List plugins
 curl http://localhost:8083/connector-plugins | jq
+
+# list connectors
+curl http://localhost:8083/connectors | jq
 ```

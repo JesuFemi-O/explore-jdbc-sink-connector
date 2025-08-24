@@ -1,5 +1,5 @@
 {
-  "name": "cj-jdbc-sink-src-5tables-v0",
+  "name": "cj-jdbc-sink-src-5tables",
   "config": {
     "connector.class": "io.confluent.connect.jdbc.JdbcSinkConnector",
 
